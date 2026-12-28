@@ -1,3 +1,11 @@
+> **This is a fork — `Rust-TGBot-API`.** It is upstream [`teloxide/teloxide`](https://github.com/teloxide/teloxide)
+> `master` merged with [PR #1470](https://github.com/teloxide/teloxide/pull/1470) (Bot API 9.3–10.0:
+> `managed_bot` update, `filter_managed_bot`, `get_managed_bot_token`, guest messages, live photos, …),
+> maintained for our own bots. Crate names stay `teloxide` / `teloxide-core` / `teloxide-macros`;
+> pin it by git rev. License stays MIT (original copyright retained). Upstream is still the source of
+> truth — once #1470 lands and a release ships, drop this fork and go back to crates.io.
+> How to sync: `git fetch upstream master && git merge upstream/master` (usually only `CHANGELOG.md` conflicts).
+
 <div align="center">
   <img src="https://github.com/teloxide/teloxide/blob/master/media/teloxide-logo.png?raw=true" width="250"/>
   <h1><code>teloxide</code></h1>
