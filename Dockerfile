@@ -7,7 +7,13 @@
 # ---------- 构建阶段：在 GitHub Actions 上编译 ----------
 # 用最新稳定版工具链：合并后依赖（如 reqwest 0.13）已高于 MSRV 1.85，
 # MSRV 是靠 CI 里降级依赖来保证的，发布构建用稳定版最稳。
+# rustls 0.23 默认走 aws-lc-rs，aws-lc-sys 需要 cmake / perl / C 编译器，
+# 精简镜像里没有，先装上。
 FROM rust:slim-bookworm AS builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake clang perl pkg-config \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
