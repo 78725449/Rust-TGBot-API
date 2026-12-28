@@ -248,6 +248,16 @@ impl_api_error! {
         /// [`EditMessageText`]: crate::payloads::EditMessageText
         MessageToEditNotFound = "Bad Request: message to edit not found",
 
+        /// Occurs when bot tries to edit a message which has no text.
+        ///
+        /// May happen in methods:
+        /// 1. [`EditMessageText`]
+        /// 2. [`EditMessageTextInline`]
+        ///
+        /// [`EditMessageText`]: crate::payloads::EditMessageText
+        /// [`EditMessageTextInline`]: crate::payloads::EditMessageTextInline
+        MessageToEditHasNoText = "Bad Request: there is no text in the message to edit",
+
         /// Occurs when bot tries to reply to a message which does not exists.
         ///
         /// May happen in methods:
@@ -572,6 +582,24 @@ impl_api_error! {
         /// Messages" admin right.
         NotEnoughRightsToPostMessages = "Bad Request: need administrator rights in the channel chat",
 
+        /// Occurs when bot tries to get a chat member with an invalid
+        /// participant ID.
+        ///
+        /// May happen in methods:
+        /// 1. [`GetChatMember`]
+        ///
+        /// [`GetChatMember`]: crate::payloads::GetChatMember
+        ParticipantIdInvalid = "Bad Request: PARTICIPANT_ID_INVALID",
+
+        /// Occurs when bot tries to perform an action that requires admin
+        /// privileges in the chat.
+        ///
+        /// May happen in methods:
+        /// 1. [`GetChatMember`]
+        ///
+        /// [`GetChatMember`]: crate::payloads::GetChatMember
+        ChatAdminRequired = "Bad Request: CHAT_ADMIN_REQUIRED",
+
         /// Occurs when bot tries set webhook to protocol other than HTTPS.
         ///
         /// May happen in methods:
@@ -865,6 +893,10 @@ mod tests {
                 ApiError::MessageToEditNotFound,
             ),
             (
+                "{\"data\": \"Bad Request: there is no text in the message to edit\"}",
+                ApiError::MessageToEditHasNoText,
+            ),
+            (
                 "{\"data\": \"Bad Request: message to be replied not found\"}",
                 ApiError::MessageToReplyNotFound,
             ),
@@ -985,6 +1017,8 @@ mod tests {
                 "{\"data\": \"Bad Request: need administrator rights in the channel chat\"}",
                 ApiError::NotEnoughRightsToPostMessages,
             ),
+            ("{\"data\": \"Bad Request: PARTICIPANT_ID_INVALID\"}", ApiError::ParticipantIdInvalid),
+            ("{\"data\": \"Bad Request: CHAT_ADMIN_REQUIRED\"}", ApiError::ChatAdminRequired),
             (
                 "{\"data\": \"Bad Request: bad webhook: HTTPS url must be provided for webhook\"}",
                 ApiError::WebhookRequireHttps,
