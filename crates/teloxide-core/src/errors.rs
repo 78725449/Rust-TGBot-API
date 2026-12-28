@@ -33,7 +33,7 @@ pub enum RequestError {
     /// If you've received this error, please, [open an issue] with the
     /// description of the error.
     ///
-    /// [open an issue]: https://github.com/teloxide/teloxide/issues/new
+    /// [open an issue]: https://github.com/78725449/Rust-TGBot-API/issues/new
     #[error("An error while parsing JSON: {source} (raw: {raw:?})")]
     InvalidJson {
         #[source]
@@ -753,7 +753,7 @@ impl_api_error! {
         /// If you've received this error, please [open an issue] with the
         /// description of the error.
         ///
-        /// [open an issue]: https://github.com/teloxide/teloxide/issues/new
+        /// [open an issue]: https://github.com/78725449/Rust-TGBot-API/issues/new
         Unknown(String) = "Unknown error: {0:?}" with |text: &str| Some(text.to_owned())
     }
 }

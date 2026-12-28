@@ -200,7 +200,7 @@ pub fn axum_no_setup(
                 log::error!(
                     "Cannot parse an update.\nError: {error:?}\nValue: {input}\n\
                      This is a bug in teloxide-core, please open an issue here: \
-                     https://github.com/teloxide/teloxide/issues."
+                     https://github.com/78725449/Rust-TGBot-API/issues."
                 );
             }
         };

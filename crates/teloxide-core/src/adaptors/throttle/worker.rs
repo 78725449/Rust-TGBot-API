@@ -183,7 +183,7 @@ pub(super) async fn worker<B>(
         //
         // [`num_cpus()`]: https://vee.gg/JGwq2
         // [discussion (ru)]: https://t.me/rust_async/27891
-        // [issue on github]: https://github.com/teloxide/teloxide/issues/new
+        // [issue on github]: https://github.com/78725449/Rust-TGBot-API/issues/new
         //
         // (waffle)
 

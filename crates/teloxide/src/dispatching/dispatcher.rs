@@ -483,7 +483,7 @@ where
                     log::error!(
                         "Cannot parse an update.\nError: {err:?}\n\
                             This is a bug in teloxide-core, please open an issue here: \
-                            https://github.com/teloxide/teloxide/issues.",
+                            https://github.com/78725449/Rust-TGBot-API/issues.",
                     );
                     return;
                 }

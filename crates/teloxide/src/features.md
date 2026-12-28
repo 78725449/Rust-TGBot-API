@@ -24,9 +24,9 @@
 [Sqlite]: https://www.sqlite.org/
 [CBOR]: https://en.wikipedia.org/wiki/CBOR
 [Bincode]: https://github.com/servo/bincode
-[`teloxide-macros`]: https://github.com/teloxide/teloxide-macros
+[`teloxide-macros`]: https://github.com/78725449/Rust-TGBot-API
 [`native-tls`]: https://docs.rs/native-tls
 [`rustls`]: https://docs.rs/rustls
-[`teloxide-core` features]: https://docs.rs/teloxide-core/latest/teloxide_core/#cargo-features
+[`teloxide-core` features]: https://github.com/78725449/Rust-TGBot-API/blob/master/crates/teloxide-core/README.md
 
 [`DispatcherBuilder::enable_ctrlc_handler`]: dispatching::DispatcherBuilder::enable_ctrlc_handler

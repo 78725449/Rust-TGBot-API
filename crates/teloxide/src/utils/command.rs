@@ -47,7 +47,7 @@
 //!
 //! See [examples/admin] as a more complicated examples.
 //!
-//! [examples/admin]: https://github.com/teloxide/teloxide/blob/master/crates/teloxide/examples/admin.rs
+//! [examples/admin]: https://github.com/78725449/Rust-TGBot-API/blob/master/crates/teloxide/examples/admin.rs
 
 use core::fmt;
 use std::{

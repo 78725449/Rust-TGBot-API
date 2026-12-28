@@ -1,52 +1,41 @@
-> **This is a fork — `Rust-TGBot-API`.** It is upstream [`teloxide/teloxide`](https://github.com/teloxide/teloxide)
-> `master` merged with [PR #1470](https://github.com/teloxide/teloxide/pull/1470) (Bot API 9.3–10.0:
-> `managed_bot` update, `filter_managed_bot`, `get_managed_bot_token`, guest messages, live photos, …),
-> maintained for our own bots. Crate names stay `teloxide` / `teloxide-core` / `teloxide-macros`;
-> pin it by git rev. License stays MIT (original copyright retained). Upstream is still the source of
-> truth — once #1470 lands and a release ships, drop this fork and go back to crates.io.
-> How to sync: `git fetch upstream master && git merge upstream/master` (usually only `CHANGELOG.md` conflicts).
+# Rust-TGBot-API
 
-<div align="center">
-  <img src="https://github.com/teloxide/teloxide/blob/master/media/teloxide-logo.png?raw=true" width="250"/>
-  <h1><code>teloxide</code></h1>
-  <a href="https://docs.rs/teloxide/">
-    <img src="https://docs.rs/teloxide/badge.svg">
-  </a>
-  <a href="https://github.com/teloxide/teloxide/actions">
-    <img src="https://github.com/teloxide/teloxide/workflows/Continuous%20integration/badge.svg">
-  </a>
-  <a href="https://crates.io/crates/teloxide">
-    <img src="https://img.shields.io/crates/v/teloxide.svg">
-  </a>
-  <a href="https://core.telegram.org/bots/api">
-    <img src="https://img.shields.io/badge/API%20coverage-Up%20to%2010.0%20(inclusively)-green.svg">
-  </a>
-  <a href="https://t.me/teloxide">
-    <img src="https://img.shields.io/badge/support-t.me%2Fteloxide-blueviolet">
-  </a>
-  <a href="https://devpod.sh/open#https://github.com/teloxide/teloxide">
-    <img src="https://img.shields.io/badge/Open_in-DevPod-blueviolet">
-  </a>
+A full-featured **Rust framework for building Telegram bots**. It talks to the
+[Telegram Bot API](https://core.telegram.org/bots/api) — currently **up to Bot API 10.x** — and
+handles all the plumbing (updates dispatch, HTTP transport, long polling & webhooks, dialogues,
+commands, throttling, graceful shutdown) so you can focus on your bot's business logic.
 
-  A full-featured framework that empowers you to easily build [Telegram bots](https://telegram.org/blog/bot-revolution) using [Rust](https://www.rust-lang.org/). It handles all the difficult stuff so you can focus only on your business logic.
-</div>
+It is organized as a small workspace of three crates:
+
+| Crate | What it is |
+| --- | --- |
+| `teloxide` | The high-level framework: dispatcher, handlers, dialogues, commands, update listeners. |
+| `teloxide-core` | The Bot API client: request methods, types, and payloads for the Telegram Bot API. |
+| `teloxide-macros` | Procedural macros (`BotCommands`) used by the framework. |
 
 ## Highlights
 
- - **Declarative design.** `teloxide` is based upon [`dptree`], a functional [chain of responsibility] pattern that allows you to express pipelines of message processing in a highly declarative and extensible style.
+ - **Declarative dispatch.** Updates flow through a [`dptree`], a functional
+   [chain of responsibility] that lets you express pipelines of message processing declaratively and
+   extend them with custom handlers.
 
 [`dptree`]: https://github.com/teloxide/dptree
 [chain of responsibility]: https://en.wikipedia.org/wiki/Chain-of-responsibility_pattern
 
- - **Feature-rich.** You can use both long polling and webhooks, configure an underlying HTTPS client, set a custom URL of a Telegram API server, do graceful shutdown, and much more.
+ - **Full Telegram Bot API coverage.** Requests for the whole Bot API (long polling and webhooks),
+   configurable HTTPS clients, a custom Telegram API server URL, and graceful shutdown.
 
- - **Simple dialogues.** Our dialogues subsystem is simple and easy-to-use, and, furthermore, is agnostic of how/where dialogues are stored. For example, you can simply replace one line to achieve [persistence]. Out-of-the-box storages include [Redis] and [Sqlite].
+ - **Simple dialogues.** The dialogues subsystem is easy to use and agnostic of how/where dialogues
+   are stored. Replace one line to add [persistence]. Out-of-the-box storages include [Redis] and
+   [Sqlite].
 
 [persistence]: https://en.wikipedia.org/wiki/Persistence_(computer_science)
 [Redis]: https://redis.io/
 [Sqlite]: https://www.sqlite.org
 
- - **Strongly typed commands.** Define bot commands as an `enum` and `teloxide` will parse them automatically — just like JSON structures in [`serde-json`] and command-line arguments in [`structopt`].
+ - **Strongly typed commands.** Define bot commands as an `enum` and `teloxide` parses them
+   automatically — just like JSON structures in [`serde-json`] and command-line arguments in
+   [`structopt`].
 
 [`structopt`]: https://github.com/TeXitoi/structopt
 [`serde-json`]: https://github.com/serde-rs/json
@@ -54,7 +43,8 @@
 ## Setting up your environment
 
  1. [Download Rust](http://rustup.rs/).
- 2. Create a new bot using [@Botfather](https://t.me/botfather) to get a token in the format `123456789:blablabla`.
+ 2. Create a new bot using [@Botfather](https://t.me/botfather) to get a token in the format
+    `123456789:blablabla`.
  3. Initialise the `TELOXIDE_TOKEN` environmental variable to your token:
 ```bash
 # Unix-like
@@ -67,7 +57,8 @@ $ set TELOXIDE_TOKEN=<Your token here>
 $ $env:TELOXIDE_TOKEN=<Your token here>
 ```
 
- 4. Make sure that your Rust compiler is up to date (`teloxide` currently requires rustc at least version 1.85):
+ 4. Make sure that your Rust compiler is up to date (`teloxide` currently requires rustc at least
+    version 1.85):
 ```bash
 # If you're using stable
 $ rustup update stable
@@ -81,21 +72,15 @@ $ rustup override set nightly
  5. Run `cargo new my_bot`, enter the directory and put these lines into your `Cargo.toml`:
 ```toml
 [dependencies]
-teloxide = { version = "0.17.0", features = ["macros"] }
+teloxide = { git = "https://github.com/78725449/Rust-TGBot-API.git", rev = "0bacfcaa", features = ["macros"] }
 log = "0.4"
 pretty_env_logger = "0.5"
-tokio = { version =  "1.39", features = ["rt-multi-thread", "macros"] }
-```
-
-_Note: if there is functionality in master that is not released yet, you can pull the Git repository as follows:_
-
-```toml
-teloxide = { git = "https://github.com/teloxide/teloxide.git", features = ["macros"] }
+tokio = { version = "1.39", features = ["rt-multi-thread", "macros"] }
 ```
 
 ## API overview
 
-### The dices bot
+### The dice bot
 
 This bot replies with a dice to each received message:
 
@@ -119,13 +104,10 @@ async fn main() {
 }
 ```
 
-<div align="center">
-    <img src="https://github.com/teloxide/teloxide/blob/master/media/throw-dice.gif?raw=true" width="420" />
-</div>
-
 ### Commands
 
-Commands are strongly typed and defined declaratively, similar to how we define CLI using [structopt] and JSON structures in [serde-json]. The following bot accepts these commands:
+Commands are strongly typed and defined declaratively, similar to how we define CLI using
+[structopt] and JSON structures in [serde-json]. The following bot accepts these commands:
 
  - `/username <your username>`
  - `/usernameandage <your username> <your age>`
@@ -176,13 +158,11 @@ async fn answer(bot: Bot, msg: Message, cmd: Command) -> ResponseResult<()> {
 }
 ```
 
-<div align="center">
-    <img src="https://github.com/teloxide/teloxide/blob/master/media/command.gif?raw=true" width="420" />
-</div>
-
 ### Dialogues management
 
-A dialogue is typically described by an enumeration where each variant is one possible state of the dialogue. There are also _state handler functions_, which may turn a dialogue from one state to another, thereby forming an [FSM].
+A dialogue is typically described by an enumeration where each variant is one possible state of the
+dialogue. There are also _state handler functions_, which may turn a dialogue from one state to
+another, thereby forming an [FSM].
 
 [FSM]: https://en.wikipedia.org/wiki/Finite-state_machine
 
@@ -295,23 +275,23 @@ async fn receive_location(
 }
 ```
 
-<div align="center">
-    <img src="https://github.com/teloxide/teloxide/blob/master/media/dialogue.gif?raw=true" width="420" />
-</div>
-
 [More examples >>](crates/teloxide/examples/)
 
 ## Testing
 
-The community has made a crate called [`teloxide_tests`](https://github.com/LasterAlex/teloxide_tests) for testing `teloxide` bots.
+The community has made a crate called [`teloxide_tests`](https://github.com/LasterAlex/teloxide_tests)
+for testing `teloxide` bots.
 
 [See some testing examples >>](https://github.com/LasterAlex/teloxide_tests/tree/master/examples)
 
 ## Tutorials
 
- - [_`dptree` starter guide with teloxide_](https://github.com/teloxide/teloxide/blob/master/DPTREE_GUIDE.md)
- - [_"Migrating my family finance bot from Python to Rust (teloxide) because I am tired of exceptions (part 1)"_](https://web.archive.org/web/20230130112018/https://trkohler.com/posts/i-migrated-my-family-finance-bot-from-python-to-rust-because-i-am-tired-of-exceptions/) by Troy Köhler.
- - [_"Migrating my family finance bot from Python to Rust (teloxide) [part 2]"_](https://web.archive.org/web/20240529200929/https://trkohler.com/posts/migrating-my-family-finance-bot-from-python-to-rust-teloxide-part-2/) by Troy Köhler.
+ - [_`dptree` starter guide_](./DPTREE_GUIDE.md)
+ - [_"Migrating my family finance bot from Python to Rust (teloxide) because I am tired of exceptions
+   (part 1)"_](https://web.archive.org/web/20230130112018/https://trkohler.com/posts/i-migrated-my-family-finance-bot-from-python-to-rust-because-i-am-tired-of-exceptions/)
+   by Troy Köhler.
+ - [_"Migrating my family finance bot from Python to Rust (teloxide) [part 2]"_](https://web.archive.org/web/20240529200929/https://trkohler.com/posts/migrating-my-family-finance-bot-from-python-to-rust-teloxide-part-2/)
+   by Troy Köhler.
 
 ## FAQ
 
@@ -319,13 +299,10 @@ The community has made a crate called [`teloxide_tests`](https://github.com/Last
 
 A:
 
- - [Issues] is a good place for well-formed questions about the library design, enhancements, and bug reports.
- - [GitHub Discussions] is a place where you can ask us for help in a less formal manner.
- - If you need quick help in real-time, you should ask a question in [our official Telegram group].
+ - [Issues] is a good place for well-formed questions about the library design, enhancements, and bug
+   reports.
 
-[Issues]: https://github.com/teloxide/teloxide/issues
-[our official Telegram group]: https://t.me/teloxide
-[GitHub Discussions]: https://github.com/teloxide/teloxide/discussions
+[Issues]: https://github.com/78725449/Rust-TGBot-API/issues
 
 **Q: Do you support the Telegram API for clients?**
 
@@ -333,7 +310,10 @@ A: No, only the bots API.
 
 **Q: Can I use webhooks?**
 
-A: You can! `teloxide` has a built-in support for webhooks in `dispatching::update_listeners::webhooks` module. See how it's used in [`examples/ngrok_ping_pong_bot.rs`](crates/teloxide/examples/ngrok_ping_pong.rs) and [`examples/heroku_ping_pong_bot.rs`](crates/teloxide/examples/heroku_ping_pong.rs).
+A: You can! `teloxide` has a built-in support for webhooks in
+`dispatching::update_listeners::webhooks` module. See how it's used in
+[`examples/ngrok_ping_pong_bot.rs`](crates/teloxide/examples/ngrok_ping_pong.rs) and
+[`examples/heroku_ping_pong_bot.rs`](crates/teloxide/examples/heroku_ping_pong.rs).
 
 **Q: Can I handle both callback queries and messages within a single dialogue?**
 
@@ -341,7 +321,8 @@ A: Yes, see [`examples/purchase.rs`](crates/teloxide/examples/purchase.rs).
 
 **Q: How can I organize complex logic?**
 
-A: You can use [`CommonVoiceBot`] as an example of a bot with a nested dialogue structure distributed across different files.
+A: You can use [`CommonVoiceBot`] as an example of a bot with a nested dialogue structure distributed
+across different files.
 
 [`CommonVoiceBot`]: https://gitlab.com/alenpaulvarghese/commonvoicebot
 
@@ -356,24 +337,31 @@ A: Check out [@TheAwiteb]'s [WebApp `teloxide` example].
 
 Feel free to propose your own bot to our collection!
 
- - [`raine/tgreddit`](https://github.com/raine/tgreddit) — A bot that sends the top posts of your favorite subreddits to Telegram.
- - [`magnickolas/remindee-bot`](https://github.com/magnickolas/remindee-bot) — Telegram bot for managing reminders.
- - [`WaffleLapkin/crate_upd_bot`](https://github.com/WaffleLapkin/crate_upd_bot) — A bot that notifies about crate updates.
- - [`mattrighetti/GroupActivityBot`](https://github.com/mattrighetti/group-activity-bot-rs) — Telegram bot that keeps track of user activity in groups.
- - [`alenpaul2001/AurSearchBot`](https://gitlab.com/alenpaul2001/aursearchbot) — Telegram bot for searching in Arch User Repository (AUR).
- - [`ArtHome12/vzmuinebot`](https://github.com/ArtHome12/vzmuinebot) — Telegram bot for food menu navigate.
- - [`studiedlist/EddieBot`](https://gitlab.com/studiedlist/eddie-bot) — Chatting bot with several entertainment features.
- - [`modos189/tg_blackbox_bot`](https://gitlab.com/modos189/tg_blackbox_bot) — Anonymous feedback for your Telegram project.
- - [`0xNima/spacecraft`](https://github.com/0xNima/spacecraft) — Yet another telegram bot to downloading Twitter spaces.
- - [`0xNima/Twideo`](https://github.com/0xNima/Twideo) — Simple Telegram Bot for downloading videos from Twitter via their links.
- - [`mattrighetti/libgen-bot-rs`](https://github.com/mattrighetti/libgen-bot-rs) — Telegram bot to interface with libgen.
- - [`zamazan4ik/npaperbot-telegram`](https://github.com/zamazan4ik/npaperbot-telegram) — Telegram bot for searching via C++ proposals.
- - [`studentenherz/dlebot`](https://github.com/studentenherz/dlebot) — A bot to query definitions of words from the Spanish Language Dictionary.
- - [`fr0staman/fr0staman_bot`](https://github.com/fr0staman/fr0staman_bot) — Feature rich Telegram game-like bot with pigs 🐽.
- - [`franciscofigueira/transferBot`](https://github.com/franciscofigueira/transferBot) — Telegram bot that notifies of crypto token transfers.
-
-See [2500+ other public repositories using `teloxide` >>](https://github.com/teloxide/teloxide/network/dependents)
-
-## Contributing
-
-See [`CONRIBUTING.md`](CONTRIBUTING.md).
+ - [`raine/tgreddit`](https://github.com/raine/tgreddit) — A bot that sends the top posts of your
+   favorite subreddits to Telegram.
+ - [`magnickolas/remindee-bot`](https://github.com/magnickolas/remindee-bot) — Telegram bot for
+   managing reminders.
+ - [`WaffleLapkin/crate_upd_bot`](https://github.com/WaffleLapkin/crate_upd_bot) — A bot that
+   notifies about crate updates.
+ - [`mattrighetti/GroupActivityBot`](https://github.com/mattrighetti/group-activity-bot-rs) — Telegram
+   bot that keeps track of user activity in groups.
+ - [`alenpaul2001/AurSearchBot`](https://gitlab.com/alenpaul2001/aursearchbot) — Telegram bot for
+   searching in Arch User Repository (AUR).
+ - [`ArtHome12/vzmuinebot`](https://github.com/ArtHome12/vzmuinebot) — Telegram bot for food menu
+   navigate.
+ - [`studiedlist/EddieBot`](https://gitlab.com/studiedlist/eddie-bot) — Chatting bot with several
+   entertainment features.
+ - [`modos189/tg_blackbox_bot`](https://gitlab.com/modos189/tg_blackbox_bot) — Anonymous feedback for
+   your Telegram project.
+ - [`0xNima/spacecraft`](https://github.com/0xNima/spacecraft) — Yet another telegram bot to downloading
+   Twitter spaces.
+ - [`0xNima/Twideo`](https://github.com/0xNima/Twideo) — Simple Telegram Bot for downloading videos
+   from Twitter via their links.
+ - [`mattrighetti/libgen-bot-rs`](https://github.com/mattrighetti/libgen-bot-rs) — Telegram bot to
+   interface with libgen.
+ - [`zamazan4ik/npaperbot-telegram`](https://github.com/zamazan4ik/npaperbot-telegram) — Telegram bot
+   for searching via C++ proposals.
+ - [`studentenherz/dlebot`](https://github.com/studentenherz/dlebot) — A bot to query definitions of
+   words from the Spanish Language Dictionary.
+ - [`fr0staman/fr0staman_bot`](https://github.com/fr0staman/fr0staman_bot) — Feature rich Telegram
+   game-like bot with pigs 🐽.
